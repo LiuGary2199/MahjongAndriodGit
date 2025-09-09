@@ -1,0 +1,17 @@
+{
+	"BuildTarget": "iOS",
+	"DesState": "STR",
+	"BaseUrl": "http://g.creativecatapp.com",
+	"GameName": "Tile Aquarium",
+	"PackageName": "com.tilefungame.tileaquarium",
+	"BuildCode": 8,
+	"Applovin_SDK_KEY": "Fs-cUqJfRU6DI-3nHAtCUubM2g2mHMT4kl_2_v9IyohMfXicNfA0eEwvSJ6gvrtpXtmu2TpTdL-QrLAMqwaXPS",
+	"Applovin_REWARD_ID": "e3eac98fe969fbc8",
+	"Applovin_INTER_ID": "8aea452a3170bd21",
+	"Adjust_APP_ID": "aaaaaaaaaa",
+	"GameCode": "21022",
+	"Rate_ID": "1111111111111",
+	"Build_path": "/Users/yfax/Desktop/\u672A\u547D\u540D\u6587\u4EF6\u5939",
+	"ZT_LoginPlatform":1,
+    "ZT_ID":"0"
+}
