@@ -1057,7 +1057,29 @@ namespace Mkey
         MatchPair hintPair;
 
         private bool isInAutoCollect = false;
+        private int GetAutoCollectThreshold()
+        {
+            int currentLevel = GameLevelHolder.CurrentLevel + 1; // 转换为从1开始的关卡号
 
+            // 遍历关卡范围配置
+            if (MobTownEre.instance.FadeLoom.autocollectlist != null)
+            {
+                foreach (var setting in MobTownEre.instance.FadeLoom.autocollectlist)
+                {
+                    if (setting != null && setting.levelRange != null)
+                    {
+                        if (currentLevel >= setting.levelRange.min && currentLevel <= setting.levelRange.max)
+                        {
+                            Debug.Log($"关卡 {currentLevel} 匹配到配置范围 [{setting.levelRange.min}-{setting.levelRange.max}]，使用 pairnum: {setting.pairnum}");
+                            return setting.pairnum;
+                        }
+                    }
+                }
+            }
+            // 没找到匹配的范围，使用默认值
+            Debug.Log($"关卡 {currentLevel} 未找到匹配配置，使用默认 automatch: {MobTownEre.instance.FadeLoom.automatch}");
+            return MobTownEre.instance.FadeLoom.automatch;
+        }
         private void TryAutoCollect()
         {
             // 前两关禁用自动收集
@@ -1070,8 +1092,7 @@ namespace Mkey
             {
                 return;
             }
-            //int threshold = 30; 
-            int threshold = MobTownEre.instance.FadeLoom.automatch;
+            int threshold = GetAutoCollectThreshold(); // 使用新的阈值获取方法
             int remainPairs = MainGrid.GetTiles().Length / 2;
             if (isAutoCollecting || hasTriggeredAutoCollect) return;
             if (remainPairs <= threshold && remainPairs > 0)
