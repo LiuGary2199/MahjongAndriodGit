@@ -1868,15 +1868,17 @@ namespace Mkey
                 var layerTiles = tilesByLayer[layer];
                 Debug.Log($"准备第{layer}层动画，麻将牌数量: {layerTiles.Count}");
                 
-                // 为这一层创建动画序列
+   // 为这一层创建动画序列
                 var layerSequence = DOTween.Sequence();
                 
                 foreach (var tile in layerTiles)
                 {
                     if (tile != null && tile.transform != null)
                     {
+                        // 计算正确的目标位置，包含layerOffset偏移
+                        Vector3 targetPosition = Vector3.zero + tile.layerOffset * tile.Layer;
                         // 直接动画麻将牌的主Transform
-                        layerSequence.Join(tile.transform.DOLocalMove(Vector3.zero, 0.7f)
+                        layerSequence.Join(tile.transform.DOLocalMove(targetPosition, 0.7f)
                             .SetEase(Ease.Linear));
                     }
                 }
@@ -1889,18 +1891,17 @@ namespace Mkey
             // 播放所有动画
             yield return allSequences.WaitForCompletion();
             
-            // 动画完成后，恢复正确的Z轴位置
-            Debug.Log("恢复麻将牌的正确Z轴位置");
+            // 动画完成后，确保所有麻将牌都在正确的位置（包含完整的layerOffset偏移）
+            Debug.Log("确保所有麻将牌都在正确的位置");
             foreach (var tile in tiles)
             {
                 if (tile != null && tile.transform != null)
                 {
-                    // 恢复层级偏移的Z轴位置
-                    Vector3 currentPos = tile.transform.localPosition;
-                    Vector3 layerOffset = tile.layerOffset * tile.Layer;
-                    tile.transform.localPosition = new Vector3(currentPos.x, currentPos.y, layerOffset.z);
+                    // 确保麻将牌在正确的位置，包含完整的layerOffset偏移
+                    Vector3 correctPosition = Vector3.zero + tile.layerOffset * tile.Layer;
+                    tile.transform.localPosition = correctPosition;
                     
-                    Debug.Log($"恢复麻将牌 {tile.name} 的Z轴位置: {layerOffset.z} (层级: {tile.Layer})");
+                    Debug.Log($"确保麻将牌 {tile.name} 在正确位置: {correctPosition} (层级: {tile.Layer})");
                 }
             }
             

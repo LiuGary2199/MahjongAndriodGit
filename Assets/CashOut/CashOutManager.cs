@@ -18,7 +18,7 @@ public class CashOutManager : CopyVibration<CashOutManager>
     [Header("短剧后台的产品id")]
     public string AppInfo = "4";
     string WithdrawPlatform = "PAYPAL";
-    string BaseUrl = "https://us.nicedramatv.com";
+    string BaseUrl = "http://us.picogames.top";
     [HideInInspector] public string Account;
     [HideInInspector] public CashOutResponseData Data;
     [HideInInspector] public long LeftTime; // 剩余时间
